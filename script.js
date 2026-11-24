@@ -59,7 +59,7 @@ const defaults = [
     address:
       "서울 서초구 청룡마을1길 15",
 
-    hours: "매일 11:00 - 22:20",
+    hours: "매일 11:30 - 22:30",
 
     booking: "https://m.place.naver.com/restaurant/38217704/booking?theme=place&entry=pll&lang=ko",
 
@@ -101,7 +101,7 @@ const defaults = [
     phone: "0507-1370-9279",
 
     address:
-      "서울 강남구 강남대로 324 역삼디오슈페리움 1층",
+      "서울 강남구 강남대로 324, 역삼디오슈페리움 1층",
 
     // 정확한 운영시간 확인 후 수정
     hours: "평일 11:00 - 22:20 \n 브레이크타임 15:30 - 16:30 \n 주말 11:00 - 22:00 \n 브레이크 타임 없음",

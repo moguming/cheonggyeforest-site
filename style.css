@@ -381,3 +381,194 @@ footer {
   grid-template-columns:1fr}
 
 }
+
+/* 전체 언론 보도 보기 버튼 */
+
+.press-more {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.press-more a {
+  display: inline-block;
+  padding: 16px 36px;
+  border: 1px solid #264122;
+  color: #264122;
+  text-decoration: none;
+  font-size: 14px;
+  transition: all 0.25s ease;
+}
+
+.press-more a:hover {
+  background: #264122;
+  color: #ffffff;
+}
+
+
+/* ==================================================
+   PRESS & MEDIA
+   청계숲 언론 보도 전용 디자인
+   ================================================== */
+
+#press {
+  background: #f5f0e7;
+  padding: 80px 24px;
+  scroll-margin-top: 100px;
+}
+
+/* 기사 카드 배치 */
+
+#pressGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 40px auto 0;
+}
+
+/* 기사 카드 */
+
+#pressGrid .press-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #ddd5c6;
+  border-radius: 4px;
+  padding: 0;
+  overflow: hidden;
+  min-width: 0;
+  transition: transform 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+#pressGrid .press-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* 기사 사진 크기 통일 */
+
+#pressGrid .press-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* 기사 본문 */
+
+#pressGrid .press-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 24px;
+}
+
+/* 언론사 이름 */
+
+#pressGrid .press-brand {
+  color: #927b52;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+/* 기사 제목 */
+
+#pressGrid .press-card h3 {
+  color: #264122;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.6;
+  margin: 0 0 16px;
+}
+
+/* 기사 요약 */
+
+#pressGrid .press-summary {
+  color: #666666;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0 0 24px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 언론사 및 발행일 */
+
+#pressGrid .press-meta {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid #e5ded2;
+  color: #888888;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* 기사 원문 링크 */
+
+#pressGrid .press-link {
+  display: inline-block;
+  color: #264122;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  margin-top: 16px;
+}
+
+#pressGrid .press-link:hover {
+  text-decoration: underline;
+}
+
+/* 전체 언론 보도 보기 버튼 */
+
+.press-more {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.press-more a {
+  display: inline-block;
+  padding: 16px 36px;
+  border: 1px solid #264122;
+  color: #264122;
+  text-decoration: none;
+  font-size: 14px;
+  transition: all 0.25s ease;
+}
+
+.press-more a:hover {
+  background: #264122;
+  color: #ffffff;
+}
+
+/* 태블릿 */
+
+@media (max-width: 900px) {
+  #pressGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 모바일 */
+
+@media (max-width: 600px) {
+  #press {
+    padding: 60px 20px;
+  }
+
+  #pressGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  #pressGrid .press-content {
+    padding: 20px;
+  }
+
+  #pressGrid .press-card h3 {
+    font-size: 18px;
+  }
+}
