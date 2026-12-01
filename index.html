@@ -52,15 +52,19 @@
   >
 
   <!-- 구글 검색 결과 사이트 이름 설정 -->
-   <script type="application/ld+json">
+
+  <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": "https://www.cheonggyeforest.com/#website",
     "name": "청계숲",
     "alternateName": "CHEONGGYEFOREST",
-    "url": "https://cheonggyeforest.vercel.app/"
+    "url": "https://www.cheonggyeforest.com/",
+    "inLanguage": "ko-KR"
   }
   </script>
+
 
   <meta
     property="og:type"
@@ -91,11 +95,12 @@
        03. 브랜드 구조화 데이터
        ================================================== -->
 
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    <!-- "@id": "https://cheonggyeforest.vercel.app/#organization", -->
+    "@type": "Organization",
+    "@id": "https://www.cheonggyeforest.com/#organization",
     "name": "청계숲",
     "alternateName": "CHEONGGYEFOREST",
     "url": "https://www.cheonggyeforest.com/",
@@ -103,22 +108,26 @@
     "subOrganization": [
       {
         "@type": "Restaurant",
+        "@id": "https://www.cheonggyeforest.com/cheonggyesan/#restaurant",
         "name": "청계숲양대창 청계산본점",
-        "url": "https://cheonggyeforest.vercel.app/cheonggyesan/"
+        "url": "https://www.cheonggyeforest.com/cheonggyesan/"
       },
       {
         "@type": "Restaurant",
+        "@id": "https://www.cheonggyeforest.com/gangnam/#restaurant",
         "name": "청계숲양대창 강남직영점",
-        "url": "https://cheonggyeforest.vercel.app/gangnam/"
+        "url": "https://www.cheonggyeforest.com/gangnam/"
       },
       {
         "@type": "Restaurant",
+        "@id": "https://www.cheonggyeforest.com/jigi/#restaurant",
         "name": "청계산지기",
-        "url": "https://cheonggyeforest.vercel.app/jigi/"
+        "url": "https://www.cheonggyeforest.com/jigi/"
       }
     ]
   }
   </script>
+
 
   <!-- ==================================================
        04. CSS 연결
