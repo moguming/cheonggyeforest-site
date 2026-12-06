@@ -192,4 +192,148 @@ fs.writeFileSync(
 
 console.log("고객 리뷰 정적 HTML 생성 완료");
 
+
+// ================================================
+// 08. 사이트맵 최종 수정일 자동 생성
+// ================================================
+
+const { execFileSync } = require("child_process");
+
+const sitePages = [
+  {
+    url: "/",
+    files: ["index.html", "press.js", "reviews.js", "build.js"]
+  },
+  {
+    url: "/cheonggyesan/",
+    files: ["cheonggyesan/index.html"]
+  },
+  {
+    url: "/gangnam/",
+    files: ["gangnam/index.html"]
+  },
+  {
+    url: "/jigi/",
+    files: ["jigi/index.html"]
+  },
+  {
+    url: "/press/",
+    files: ["press/index.html", "press.js", "build.js"]
+  }
+];
+
+function getLastModified(files) {
+
+  try {
+
+    const shallow = execFileSync(
+      "git",
+      ["rev-parse", "--is-shallow-repository"],
+      { cwd: __dirname, encoding: "utf8" }
+    ).trim();
+
+    if (shallow === "true") return "";
+
+    return execFileSync(
+      "git",
+      [
+        "log", "-1",
+        "--format=%cs",
+        "--",
+        ...files
+      ],
+      {
+        cwd: __dirname,
+        encoding: "utf8"
+      }
+    ).trim();
+
+  } catch {
+
+    return "";
+
+  }
+
+}
+
+const sitemapXML = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitePages.map(page => {
+
+  const lastmod = getLastModified(page.files);
+
+  return `  <url>
+    <loc>https://www.cheonggyeforest.com${page.url}</loc>
+${lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : ""}  </url>`;
+
+}).join("\n")}
+</urlset>
+`;
+
+fs.writeFileSync(
+  path.join(__dirname, "sitemap.xml"),
+  sitemapXML,
+  "utf8"
+);
+
+console.log("사이트맵 자동 생성 완료");
+
+
+// ================================================
+// 09. 공식 홈페이지 RSS 자동 생성
+// ================================================
+
+const siteURL = "https://www.cheonggyeforest.com";
+
+function createRSSDate(date) {
+
+  const parsed = new Date(date + "T00:00:00+09:00");
+
+  return Number.isNaN(parsed.getTime())
+    ? ""
+    : parsed.toUTCString();
+
+}
+
+const rssItems = pressArticles.slice(0, 30)
+  .map(article => {
+
+    const pubDate = createRSSDate(article.date);
+
+    return `
+    <item>
+      <title>${escapeHTML(article.title)}</title>
+      <link>${escapeHTML(article.url)}</link>
+      <guid isPermaLink="true">${escapeHTML(article.url)}</guid>
+      <description>${escapeHTML(article.summary)}</description>
+      ${pubDate ? `<pubDate>${pubDate}</pubDate>` : ""}
+      <category>언론 보도</category>
+    </item>`;
+
+  }).join("");
+
+const rssXML = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>청계숲 공식 홈페이지</title>
+    <link>${siteURL}/</link>
+    <description>청계숲양대창 청계산본점, 강남직영점, 청계산지기의 공식 소식과 언론 보도</description>
+    <language>ko</language>
+    <atom:link href="${siteURL}/rss.xml"
+               rel="self"
+               type="application/rss+xml"/>
+    ${rssItems}
+  </channel>
+</rss>
+`;
+
+fs.writeFileSync(
+  path.join(__dirname, "rss.xml"),
+  rssXML,
+  "utf8"
+);
+
+console.log("RSS 자동 생성 완료");
+
 console.log("청계숲 홈페이지 빌드 완료");
