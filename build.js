@@ -140,4 +140,56 @@ updatePage(
   pressArticles
 );
 
+
+// ================================================
+// 07. 고객 리뷰 정적 HTML 자동 생성
+// ================================================
+
+const reviewSource = fs.readFileSync(
+  path.join(__dirname, "reviews.js"),
+  "utf8"
+);
+
+const reviewHTML = vm.runInNewContext(
+  reviewSource + "\ncreateReviewGroups();",
+  {}
+);
+
+const reviewPagePath = path.join(
+  __dirname,
+  "index.html"
+);
+
+let reviewPageHTML = fs.readFileSync(
+  reviewPagePath,
+  "utf8"
+);
+
+const reviewPattern =
+  /(<div\b[^>]*\bid=["']reviewTrack["'][^>]*>)\s*(<\/div>)/;
+
+if (!reviewPattern.test(reviewPageHTML)) {
+
+  throw new Error(
+    "reviewTrack 영역을 찾을 수 없습니다."
+  );
+
+}
+
+reviewPageHTML = reviewPageHTML.replace(
+  reviewPattern,
+  (_, opening, closing) =>
+    opening + "\n" +
+    reviewHTML +
+    "\n" + closing
+);
+
+fs.writeFileSync(
+  reviewPagePath,
+  reviewPageHTML,
+  "utf8"
+);
+
+console.log("고객 리뷰 정적 HTML 생성 완료");
+
 console.log("청계숲 홈페이지 빌드 완료");

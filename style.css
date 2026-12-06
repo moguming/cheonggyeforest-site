@@ -761,3 +761,93 @@ footer {
     font-size: 27px;
   }
 }
+
+
+/* ================================================
+   네이버 고객 리뷰 카드 디자인
+   ================================================ */
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  width: 320px;
+  min-height: 230px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s;
+}
+
+.review-card:hover {
+  border-color: #03c75a;
+}
+
+.review-verified {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #16834b;
+  font-size: 12px;
+}
+
+.review-naver {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 23px;
+  height: 23px;
+  background: #03c75a;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  border-radius: 4px;
+}
+
+.review-store {
+  font-size: 14px;
+  font-weight: 700;
+  color: #264122;
+  margin: 14px 0 10px;
+}
+
+.review-text {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #333333;
+  white-space: pre-line;
+  text-align: left;
+  overflow-wrap: anywhere;
+  margin-bottom: 15px;
+}
+
+.review-date {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid #eeeeee;
+  color: #888888;
+  font-size: 11px;
+}
+
+.review-link {
+  color: #16834b;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.review-track {
+  animation-duration: 100s;
+}
+
+@media (max-width: 768px) {
+
+  .review-card {
+    width: 270px;
+    min-height: 210px;
+    padding: 18px;
+  }
+
+  .review-text {
+    font-size: 13px;
+  }
+
+}
