@@ -184,6 +184,133 @@
     .menu-item h3 {
       margin: 0 0 10px;
     }
+    
+    /* 자동 메뉴판 추가 디자인 */
+
+    .menu-item {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .menu-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(38,65,34,.08);
+    }
+
+    .menu-image {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 5px;
+      margin-bottom: 18px;
+    }
+
+    .menu-category {
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .menu-item h3 {
+      color: var(--forest);
+      font-size: 21px;
+    }
+
+    .menu-description {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .menu-weight {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .menu-price {
+      color: var(--forest);
+      font-size: 23px;
+      font-weight: 700;
+      margin-top: 15px;
+    }
+
+    .menu-badge {
+      display: inline-block;
+      background: var(--forest);
+      color: white;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      margin-bottom: 12px;
+    }
+
+    .menu-origin {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .menu-item {
+        padding: 20px;
+      }
+
+      .menu-item h3 {
+        font-size: 18px;
+      }
+
+      .menu-price {
+        font-size: 20px;
+      }
+    }
+    
+    /* 메뉴 카테고리 선택 버튼 */
+
+    .menu-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 30px;
+      margin-bottom: 20px;
+    }
+
+    .menu-filter {
+      padding: 10px 22px;
+      border: 1px solid var(--forest);
+      border-radius: 30px;
+      background: transparent;
+      color: var(--forest);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+
+    .menu-filter:hover,
+    .menu-filter.active {
+      background: var(--forest);
+      color: white;
+    }
+
+    .menu-item[hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 768px) {
+      .menu-filters {
+        gap: 8px;
+      }
+
+      .menu-filter {
+        padding: 8px 16px;
+        font-size: 13px;
+      }
+    }
 
     /* FAQ */
     .faq {
@@ -250,6 +377,58 @@
       }
     }
   </style>
+
+  <!-- Restaurant 구조화 데이터: SEO / GEO / AEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "@id": "https://www.cheonggyeforest.com/gangnam/#restaurant",
+    "name": "청계숲양대창 강남직영점",
+    "alternateName": "Cheonggyeforest Gangnam",
+    "url": "https://www.cheonggyeforest.com/gangnam/",
+    "description": "서울 강남역 인근 숯불 양대창 전문점. 4~20인 프라이빗룸, 직원 구이 서비스, 한우국밥, 양곰탕, 한우곱창전골을 제공하는 회식 및 가족외식 공간입니다.",
+    "telephone": "+82-507-1370-9279",
+    "servesCuisine": [
+      "한식",
+      "숯불 양대창",
+      "한우 내장구이"
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "강남대로 324 역삼디오슈페리움 1층",
+      "addressLocality": "강남구",
+      "addressRegion": "서울특별시",
+      "addressCountry": "KR"
+    },
+    "hasMap": "https://map.naver.com/p/search/청계숲양대창%20강남직영점",
+    "acceptsReservations": true,
+    "hasMenu": {
+      "@id": "https://www.cheonggyeforest.com/gangnam/#menu"
+    },
+    "amenityFeature": [
+      {
+        "@type": "LocationFeatureSpecification",
+        "name": "프라이빗룸",
+        "value": true
+      },
+      {
+        "@type": "LocationFeatureSpecification",
+        "name": "주차 가능",
+        "value": true
+      },
+      {
+        "@type": "LocationFeatureSpecification",
+        "name": "직원 구이 서비스",
+        "value": true
+      }
+    ],
+    "parentOrganization": {
+      "@id": "https://www.cheonggyeforest.com/#organization"
+    }
+  }
+  </script>
+
 </head>
 
 <body>
@@ -260,12 +439,12 @@
 
   <header>
     <div class="container header-inner">
-      <a class="logo" href="../index.html">
+      <a class="logo" href="/">
         CHEONGGYEFOREST
       </a>
 
       <nav>
-        <a href="../index.html">청계숲 홈으로</a>
+        <a href="/">청계숲 홈으로</a>
       </nav>
     </div>
   </header>
@@ -395,84 +574,58 @@
          07. 대표 메뉴 ★ 메뉴 수정 가능
          ======================================== -->
 
+
     <section id="menu">
       <div class="container">
 
-        <div class="eyebrow">SIGNATURE MENU</div>
+        <div class="eyebrow">OUR MENU</div>
 
         <h2 class="section-title">
-          청계숲양대창의 대표 메뉴
+          청계숲양대창 강남직영점 메뉴
         </h2>
 
-        <div class="menu-grid">
-
-          <div class="menu-item">
-            <h3>참다래 숙성 특양</h3>
-            <p>
-              소의 첫 번째 위인 양의
-              두툼한 부위로,
-              특유의 쫄깃한 식감을
-              즐길 수 있는 메뉴입니다.
-            </p>
-          </div>
-
-          <div class="menu-item">
-            <h3>참숯초벌 한우대창</h3>
-            <p>
-              고소한 풍미와 부드러운 식감이
-              특징인 한우대창을
-              숯불에 구워 즐길 수 있습니다.
-            </p>
-          </div>
-
-          <div class="menu-item">
-            <h3>한우막창</h3>
-            <p>
-              쫄깃한 식감을 좋아하는 분들에게
-              어울리는 메뉴입니다.
-            </p>
-          </div>
-
-          <div class="menu-item">
-            <h3>한우곱창전골</h3>
-            <p>
-              한우곱창을 넣어
-              진한 국물 맛을 즐길 수 있는
-              전골 메뉴입니다.
-            </p>
-          </div>
-
+        <p class="section-desc">
+          참숯에 구워 즐기는 양대창과 한우구이,
+          든든한 식사 메뉴를 만나보세요.
+        </p>
+        <div class="menu-filters" id="menuFilters"></div>
+        
+        <div class="menu-grid"
+            id="menuGrid"
+            data-store="gangnam"
+            data-preview="false">
         </div>
 
       </div>
     </section>
 
 
-    <!-- ========================================
-         08. 점심 식사
-         ======================================== -->
 
-    <section class="dark-section" id="lunch">
-      <div class="container">
+        <!-- ========================================
+            08. 점심 식사
+            ======================================== -->
 
-        <div class="eyebrow">LUNCH</div>
+        <section class="dark-section" id="lunch">
+          <div class="container">
 
-        <h2 class="section-title">
-          강남역 직장인을 위한 점심 식사
-        </h2>
+            <div class="eyebrow">LUNCH</div>
 
-        <p class="section-desc">
-          청계숲양대창 강남직영점에서는
-          점심에도 국밥과 전골 등
-          식사 메뉴를 즐길 수 있습니다.
+            <h2 class="section-title">
+              강남역 직장인을 위한 점심 식사
+            </h2>
 
-          동료와의 점심 식사부터
-          점심 회식까지,
-          든든한 한 끼를 준비합니다.
-        </p>
+            <p class="section-desc">
+              청계숲양대창 강남직영점에서는
+              점심에도 국밥과 전골 등
+              식사 메뉴를 즐길 수 있습니다.
 
-      </div>
-    </section>
+              동료와의 점심 식사부터
+              점심 회식까지,
+              든든한 한 끼를 준비합니다.
+            </p>
+
+          </div>
+        </section>
 
 
     <!-- ========================================
@@ -614,6 +767,9 @@
 
     </div>
   </footer>
+
+<script src="../stores.js"></script>
+<script src="../menu.js"></script>
 
 </body>
 </html>

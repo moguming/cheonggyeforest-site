@@ -210,7 +210,7 @@ const sitePages = [
   },
   {
     url: "/gangnam/",
-    files: ["gangnam/index.html"]
+    files: ["gangnam/index.html", "menu.js"]
   },
   {
     url: "/jigi/",
@@ -335,5 +335,177 @@ fs.writeFileSync(
 );
 
 console.log("RSS 자동 생성 완료");
+
+
+// ================================================
+// 10. 매장별 메뉴 정적 HTML 자동 생성
+// ================================================
+
+const menuSource = fs.readFileSync(
+  path.join(__dirname, "menu.js"),
+  "utf8"
+);
+
+const menuPages = [
+  {
+    storeId: "gangnam",
+    file: "gangnam/index.html"
+  }
+];
+
+function updateMenuPage(storeId, file) {
+
+  const menuHTML = vm.runInNewContext(
+    menuSource +
+    "\ncreateMenuCards(" +
+    JSON.stringify(storeId) +
+    ", false);",
+    {}
+  );
+
+  if (!menuHTML.trim()) {
+    throw new Error(
+      "공개 가능한 검증 메뉴가 없습니다: " + storeId
+    );
+  }
+
+  const filePath = path.join(__dirname, file);
+
+  let html = fs.readFileSync(
+    filePath,
+    "utf8"
+  );
+
+  const menuPattern =
+    /(<div\b[^>]*\bid=["']menuGrid["'][^>]*>)\s*(<\/div>)/;
+
+  if (!menuPattern.test(html)) {
+    throw new Error(
+      "menuGrid 영역을 찾을 수 없습니다: " + file
+    );
+  }
+
+  html = html.replace(
+    menuPattern,
+    (_, opening, closing) =>
+      opening.replace(
+        /\sdata-preview=["']true["']/,
+        ""
+      ) +
+      "\n" +
+      menuHTML +
+      "\n" +
+      closing
+  );
+
+  fs.writeFileSync(
+    filePath,
+    html,
+    "utf8"
+  );
+
+  console.log(
+    "메뉴 정적 HTML 생성 완료: " + file
+  );
+
+}
+
+menuPages.forEach(page => {
+  updateMenuPage(
+    page.storeId,
+    page.file
+  );
+});
+
+
+// ================================================
+// 11. 메뉴 JSON-LD 구조화 데이터 자동 생성
+// ================================================
+
+function updateMenuSchema(storeId, file) {
+
+  const menus = vm.runInNewContext(
+    menuSource +
+    "\nJSON.stringify(menuData[" +
+    JSON.stringify(storeId) +
+    "]);",
+    {}
+  );
+
+  const verifiedMenus = JSON.parse(menus).filter(
+    menu => menu.available && menu.verified
+  );
+
+  if (!verifiedMenus.length) return;
+
+  const pageURL =
+    "https://www.cheonggyeforest.com/" +
+    storeId + "/";
+
+  const categories = [
+    ...new Set(
+      verifiedMenus.map(menu => menu.category)
+    )
+  ];
+
+  const menuSchema = {
+    "@context": "https://schema.org",
+    "@type": "Menu",
+    "@id": pageURL + "#menu",
+    "url": pageURL + "#menu",
+    "inLanguage": "ko-KR",
+
+    "hasMenuSection": categories.map(category => ({
+      "@type": "MenuSection",
+      "name": category,
+
+      "hasMenuItem": verifiedMenus
+        .filter(menu => menu.category === category)
+        .map(menu => ({
+          "@type": "MenuItem",
+          "name": menu.name,
+          "description": menu.description,
+
+          ...(Number.isFinite(menu.price)
+            ? {
+                "offers": {
+                  "@type": "Offer",
+                  "price": menu.price,
+                  "priceCurrency": "KRW"
+                }
+              }
+            : {})
+        }))
+    }))
+  };
+
+  const filePath = path.join(__dirname, file);
+
+  let html = fs.readFileSync(filePath, "utf8");
+
+  const schemaHTML =
+    '<script type="application/ld+json" id="menuSchema">\n' +
+    JSON.stringify(menuSchema, null, 2)
+      .replace(/</g, "\\u003c") +
+    '\n</script>';
+
+  html = html.replace(
+    "</head>",
+    schemaHTML + "\n</head>"
+  );
+
+  fs.writeFileSync(filePath, html, "utf8");
+
+  console.log(
+    "메뉴 JSON-LD 생성 완료: " + file
+  );
+}
+
+menuPages.forEach(page => {
+  updateMenuSchema(
+    page.storeId,
+    page.file
+  );
+});
 
 console.log("청계숲 홈페이지 빌드 완료");
