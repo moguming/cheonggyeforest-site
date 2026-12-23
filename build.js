@@ -104,7 +104,7 @@ function updatePage(file, articles) {
   let html = fs.readFileSync(filePath, "utf8");
 
   const pattern =
-    /(<div\b[^>]*\bid=["']pressGrid["'][^>]*>)\s*(<\/div>)/;
+    /(<div\b[^>]*\bid=["']pressGrid["'][^>]*>)\s*(?:<!-- generated:pressGrid:start -->[\s\S]*?<!-- generated:pressGrid:end -->\s*)?(<\/div>)/;
 
   if (!pattern.test(html)) {
     throw new Error(
@@ -116,7 +116,9 @@ function updatePage(file, articles) {
     pattern,
     (_, opening, closing) =>
       opening + "\n" +
+      "<!-- generated:pressGrid:start -->\n" +
       createPressCards(articles) +
+      "\n<!-- generated:pressGrid:end -->" +
       "\n" + closing
   );
 
@@ -166,7 +168,7 @@ let reviewPageHTML = fs.readFileSync(
 );
 
 const reviewPattern =
-  /(<div\b[^>]*\bid=["']reviewTrack["'][^>]*>)\s*(<\/div>)/;
+  /(<div\b[^>]*\bid=["']reviewTrack["'][^>]*>)\s*(?:<!-- generated:reviewTrack:start -->[\s\S]*?<!-- generated:reviewTrack:end -->\s*)?(<\/div>)/;
 
 if (!reviewPattern.test(reviewPageHTML)) {
 
@@ -180,7 +182,9 @@ reviewPageHTML = reviewPageHTML.replace(
   reviewPattern,
   (_, opening, closing) =>
     opening + "\n" +
-    reviewHTML +
+    "<!-- generated:reviewTrack:start -->\n" +
+      reviewHTML +
+      "\n<!-- generated:reviewTrack:end -->" +
     "\n" + closing
 );
 
@@ -216,6 +220,10 @@ const sitePages = [
   { url: "/cheonggyesan/after-hiking/", files: ["cheonggyesan/after-hiking/index.html"] },
   { url: "/cheonggyesan/parking/", files: ["cheonggyesan/parking/index.html"] },
   { url: "/jigi/seasonal-food/", files: ["jigi/seasonal-food/index.html"] },
+  { url: "/jigi/seasonal-food/spring/", files: ["jigi/seasonal-food/spring/index.html"] },
+  { url: "/jigi/seasonal-food/summer/", files: ["jigi/seasonal-food/summer/index.html"] },
+  { url: "/jigi/seasonal-food/autumn/", files: ["jigi/seasonal-food/autumn/index.html"] },
+  { url: "/jigi/seasonal-food/winter/", files: ["jigi/seasonal-food/winter/index.html"] },
   { url: "/jigi/eobok/", files: ["jigi/eobok/index.html"] },
 
   {
@@ -395,7 +403,7 @@ function updateMenuPage(storeId, file) {
   );
 
   const menuPattern =
-    /(<div\b[^>]*\bid=["']menuGrid["'][^>]*>)\s*(<\/div>)/;
+    /(<div\b[^>]*\bid=["']menuGrid["'][^>]*>)\s*(?:<!-- generated:menuGrid:start -->[\s\S]*?<!-- generated:menuGrid:end -->\s*)?(<\/div>)/;
 
   if (!menuPattern.test(html)) {
     throw new Error(
@@ -411,7 +419,9 @@ function updateMenuPage(storeId, file) {
         ""
       ) +
       "\n" +
+      "<!-- generated:menuGrid:start -->\n" +
       menuHTML +
+      "\n<!-- generated:menuGrid:end -->" +
       "\n" +
       closing
   );
@@ -507,6 +517,7 @@ function updateMenuSchema(storeId, file) {
       .replace(/</g, "\\u003c") +
     '\n</script>';
 
+  html = html.replace(/<script\b[^>]*\bid=["']menuSchema["'][^>]*>[\s\S]*?<\/script>\s*/g, "");
   html = html.replace(
     "</head>",
     schemaHTML + "\n</head>"
