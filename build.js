@@ -200,6 +200,24 @@ console.log("고객 리뷰 정적 HTML 생성 완료");
 const { execFileSync } = require("child_process");
 
 const sitePages = [
+  { url: "/gangnam/group-order/", files: ["gangnam/group-order/index.html", "menu.js"] },
+  {"url": "/guide/", "files": ["guide/index.html"]},
+  {"url": "/guide/history/", "files": ["guide/history/index.html"]},
+  {"url": "/guide/cuts/", "files": ["guide/cuts/index.html"]},
+  {"url": "/guide/ordering/", "files": ["guide/ordering/index.html"]},
+  {"url": "/guide/enjoy/", "files": ["guide/enjoy/index.html"]},
+  {"url": "/guide/faq/", "files": ["guide/faq/index.html"]},
+  {"url": "/guide/standards/", "files": ["guide/standards/index.html"]},
+
+  { url: "/gangnam/company-dinner/", files: ["gangnam/company-dinner/index.html"] },
+  { url: "/gangnam/private-room/", files: ["gangnam/private-room/index.html"] },
+  { url: "/gangnam/parking/", files: ["gangnam/parking/index.html"] },
+  { url: "/gangnam/lunch/", files: ["gangnam/lunch/index.html"] },
+  { url: "/cheonggyesan/after-hiking/", files: ["cheonggyesan/after-hiking/index.html"] },
+  { url: "/cheonggyesan/parking/", files: ["cheonggyesan/parking/index.html"] },
+  { url: "/jigi/seasonal-food/", files: ["jigi/seasonal-food/index.html"] },
+  { url: "/jigi/eobok/", files: ["jigi/eobok/index.html"] },
+
   {
     url: "/",
     files: ["index.html", "press.js", "reviews.js", "build.js"]
