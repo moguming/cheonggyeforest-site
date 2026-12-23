@@ -139,7 +139,7 @@ const defaults = [
       "청계산입구역 원터골 인근에 위치한 계절음식 전문점입니다. " +
       "수제옹심이 메밀칼국수, 손메밀묵온반, " +
       "오징어바글바글김치전, 한우육전과 제철 한식을 선보입니다. " +
-      "평일과 주말 관계없이 투뿔한우어복쟁반을 " +
+      "평일과 주말 관계없이 1인 1식 주문 시 투뿔한우어복쟁반을 " +
       "서비스로 제공하고 있습니다.",
 
     image: "images/청지기대표.jpg",
@@ -447,7 +447,7 @@ function render() {
 
   const restaurantGrid = $("#restaurantGrid");
 
-  if (restaurantGrid) {
+  if (restaurantGrid && !restaurantGrid.children.length) {
     restaurantGrid.innerHTML = restaurantCards;
   }
 
@@ -555,7 +555,7 @@ function render() {
 
   const details = $("#details");
 
-  if (details) {
+  if (details && !details.children.length) {
     details.innerHTML = restaurantDetails;
   }
 
