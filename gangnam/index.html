@@ -382,6 +382,9 @@
   .jump-links a {color:var(--forest);text-decoration:underline}
   .faq h3 {line-height:1.5}
   .evidence {padding:20px;border-left:3px solid var(--gold);background:white;color:var(--text)}
+  
+    #menuMore { display:block; margin:24px auto 0; padding:12px 30px; border:1px solid #264122; border-radius:30px; background:white; color:#264122; font:inherit; font-weight:700; cursor:pointer; }
+    #menuMore[hidden], #menuGrid .menu-collapsed { display:none !important; }
   </style>
 
   <!-- Restaurant 구조화 데이터: SEO / GEO / AEO -->
@@ -667,6 +670,7 @@
             data-store="gangnam"
             data-preview="false">
         </div>
+        <button type="button" id="menuMore" aria-controls="menuGrid" aria-expanded="false" hidden>+ 메뉴 더보기</button>
 
       </div>
     </section>
@@ -859,5 +863,35 @@
 <script src="../stores.js"></script>
 <script src="../menu.js"></script>
 
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const grid = document.getElementById("menuGrid");
+  const filters = document.getElementById("menuFilters");
+  const more = document.getElementById("menuMore");
+  if (!grid || !filters || !more) return;
+  const limit = 6;
+  let expanded = false;
+  function update() {
+    const cards = Array.from(grid.querySelectorAll(".menu-item"));
+    const matching = cards.filter(card => !card.hidden);
+    cards.forEach(card => card.classList.remove("menu-collapsed"));
+    if (!expanded) matching.slice(limit).forEach(card => card.classList.add("menu-collapsed"));
+    more.hidden = matching.length <= limit;
+    more.setAttribute("aria-expanded", String(expanded));
+    more.textContent = expanded ? "− 메뉴 접기" : `+ 메뉴 더보기 (${matching.length - limit}개)`;
+  }
+  filters.addEventListener("click", event => {
+    if (!event.target.closest(".menu-filter")) return;
+    expanded = false;
+    update();
+  });
+  more.addEventListener("click", () => {
+    expanded = !expanded;
+    update();
+    if (!expanded) filters.scrollIntoView({block:"start"});
+  });
+  update();
+});
+</script>
 </body>
 </html>
