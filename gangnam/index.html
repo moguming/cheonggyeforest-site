@@ -9,11 +9,11 @@
        01. 검색엔진 기본 정보 ★ 수정 가능
        ========================================== -->
 
-  <title>강남역 양대창·룸 회식 | 청계숲양대창 강남직영점</title>
+  <title>강남역 양대창·회식·4~20인 프라이빗룸 | 청계숲양대창 강남직영점</title>
 
   <meta
     name="description"
-    content="강남역 인근 숯불 양대창 전문점 청계숲양대창 강남직영점. 프라이빗 룸, 직원 구이 서비스, 점심 국밥과 한우곱창전골 안내."
+    content="강남역 4번 출구 인근 참숯 양대창 전문점. 4~20인 프라이빗룸, 최대 100명 대관 문의, 직원 구이, 주차 2시간 무료, 메뉴·가격·영업시간·예약 안내."
   >
 
     <link
@@ -101,8 +101,7 @@
       color: white;
       background:
         linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)),
-        url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600")
-        center / cover;
+        linear-gradient(135deg, #264122, #192D17);
     }
 
     .hero h1 {
@@ -376,59 +375,131 @@
         min-height: 450px;
       }
     }
+    .quickfacts {display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:24px 0}
+  .quickfacts > div {padding:20px;border:1px solid #dedfd7;border-radius:8px;background:white;color:var(--text)}
+  .quickfacts strong {display:block;color:var(--forest);margin-bottom:8px}
+  .jump-links {display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+  .jump-links a {color:var(--forest);text-decoration:underline}
+  .faq h3 {line-height:1.5}
+  .evidence {padding:20px;border-left:3px solid var(--gold);background:white;color:var(--text)}
   </style>
 
   <!-- Restaurant 구조화 데이터: SEO / GEO / AEO -->
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org",
-    "@type": "Restaurant",
-    "@id": "https://www.cheonggyeforest.com/gangnam/#restaurant",
-    "name": "청계숲양대창 강남직영점",
-    "alternateName": "Cheonggyeforest Gangnam",
-    "url": "https://www.cheonggyeforest.com/gangnam/",
-    "description": "서울 강남역 인근 숯불 양대창 전문점. 4~20인 프라이빗룸, 직원 구이 서비스, 한우국밥, 양곰탕, 한우곱창전골을 제공하는 회식 및 가족외식 공간입니다.",
-    "telephone": "+82-507-1370-9279",
-    "servesCuisine": [
-      "한식",
-      "숯불 양대창",
-      "한우 내장구이"
-    ],
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "강남대로 324 역삼디오슈페리움 1층",
-      "addressLocality": "강남구",
-      "addressRegion": "서울특별시",
-      "addressCountry": "KR"
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "@id": "https://www.cheonggyeforest.com/gangnam/#restaurant",
+  "name": "청계숲양대창 강남직영점",
+  "alternateName": "Cheonggyeforest Gangnam",
+  "url": "https://www.cheonggyeforest.com/gangnam/",
+  "description": "강남역 4번 출구 인근 참숯 양대창 전문점. 4~20인 프라이빗룸, 최대 100명 대관 문의, 직원 구이, 주차 2시간 무료, 메뉴·가격·영업시간·예약 안내.",
+  "telephone": "+82-507-1370-9279",
+  "servesCuisine": [
+    "한식",
+    "숯불 양대창",
+    "한우 내장구이"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "강남대로 324 역삼디오슈페리움 1층",
+    "addressLocality": "강남구",
+    "addressRegion": "서울특별시",
+    "addressCountry": "KR"
+  },
+  "hasMap": "https://map.naver.com/p/entry/place/1880659013",
+  "acceptsReservations": "https://m.place.naver.com/restaurant/1880659013/booking",
+  "hasMenu": {
+    "@id": "https://www.cheonggyeforest.com/gangnam/#menu"
+  },
+  "amenityFeature": [
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "프라이빗룸",
+      "value": true
     },
-    "hasMap": "https://map.naver.com/p/search/청계숲양대창%20강남직영점",
-    "acceptsReservations": true,
-    "hasMenu": {
-      "@id": "https://www.cheonggyeforest.com/gangnam/#menu"
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "주차 가능",
+      "value": true
     },
-    "amenityFeature": [
-      {
-        "@type": "LocationFeatureSpecification",
-        "name": "프라이빗룸",
-        "value": true
-      },
-      {
-        "@type": "LocationFeatureSpecification",
-        "name": "주차 가능",
-        "value": true
-      },
-      {
-        "@type": "LocationFeatureSpecification",
-        "name": "직원 구이 서비스",
-        "value": true
-      }
-    ],
-    "parentOrganization": {
-      "@id": "https://www.cheonggyeforest.com/#organization"
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "직원 구이 서비스",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "삼성 에어드레서",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "개별 술냉장고",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "개별 냉난방",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "식사 고객 2시간 무료 주차",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "무료 네컷 포토부스",
+      "value": true
     }
-  }
+  ],
+  "parentOrganization": {
+    "@id": "https://www.cheonggyeforest.com/#organization"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "11:00",
+      "closes": "15:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "16:30",
+      "closes": "22:20"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Saturday",
+        "Sunday"
+      ],
+      "opens": "11:30",
+      "closes": "22:00"
+    }
+  ]
+}
   </script>
 
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="강남역 양대창·회식·4~20인 프라이빗룸 | 청계숲양대창 강남직영점">
+  <meta property="og:description" content="강남역 4번 출구 인근 참숯 양대창 전문점. 4~20인 프라이빗룸, 최대 100명 대관 문의, 직원 구이, 주차 2시간 무료, 메뉴·가격·영업시간·예약 안내.">
+  <meta property="og:url" content="https://www.cheonggyeforest.com/gangnam/">
+  <meta property="og:locale" content="ko_KR">
 </head>
 
 <body>
@@ -478,7 +549,8 @@
          05. 매장 소개
          ======================================== -->
 
-    <section id="about">
+    <section id="visit-guide"><div class="container"><div class="eyebrow">VISIT GUIDE</div><h2 class="section-title">강남역 회식·가족모임 방문 안내</h2><p class="section-desc">청계숲양대창 강남직영점의 인원, 시설, 영업시간과 이용 조건을 한눈에 확인하세요.</p><div class="quickfacts"><div><strong>프라이빗룸</strong>4~20인 · 삼성 에어드레서 · 개별 술냉장고 · 개별 냉난방</div><div><strong>단체 대관</strong>최대 100명 문의 · 시간 및 좌석 사전 협의</div><div><strong>주차</strong>역삼디오슈페리움 지하 2시간 무료 · 추가 1시간당 2,000원</div><div><strong>영업시간</strong>평일 11:00~22:20 (15:30~16:30 브레이크)<br>주말 11:30~22:00 (브레이크 없음)</div><div><strong>콜키지</strong>와인 병당 15,000원 · 양주 병당 20,000원</div><div><strong>식사 편의</strong>직원 구이 서비스 · 무료 네컷 포토부스</div></div><div class="jump-links"><a href="#room">룸 안내</a><a href="#menu">메뉴 및 가격</a><a href="#lunch">점심 식사</a><a href="#faq">자주 묻는 질문</a><a href="#location">예약 및 위치</a></div></div></section>
+<section id="about">
       <div class="container">
 
         <div class="eyebrow">ABOUT US</div>
@@ -632,7 +704,8 @@
          09. 자주 묻는 질문 (AEO 핵심)
          ======================================== -->
 
-    <section id="faq">
+    <section id="quality"><div class="container"><div class="eyebrow">OUR STANDARDS</div><h2 class="section-title">식재료와 매장 관리 기준</h2><div class="quickfacts"><div><strong>식재료</strong>중차대한 SET의 차돌박이는 투뿔 한우, 대창과 염통은 한우를 사용합니다.</div><div><strong>손질과 소스</strong>고기 손질은 24단계로 진행하며 육장은 매일 직접 만듭니다.</div><div><strong>위생 관리</strong>매일 오전 10:30과 오후 15:00 스팀 청소를 진행합니다.</div><div><strong>직원 교육</strong>매주 수요일 친절 교육, 2주에 한 번 그릴링 교육을 진행합니다.</div></div></div></section>
+<section id="faq">
       <div class="container">
 
         <div class="eyebrow">FAQ</div>
@@ -692,7 +765,20 @@
           </p>
         </div>
 
-      </div>
+      <div class="faq"><h3>Q. 4~20인 회식이나 청첩장 모임에 룸을 이용할 수 있나요?</h3><p>4~20인 규모의 프라이빗룸을 운영합니다. 4인, 6인, 8인, 10인, 14인, 20인 등 실제 방문 인원과 날짜를 알려주시면 가능한 룸을 안내합니다. 특정 인원 전용 룸이나 당일 예약 가능 여부는 확정이 아닙니다.</p></div>
+<div class="faq"><h3>Q. 100명 단체 대관이 가능한가요?</h3><p>최대 100명 규모의 대관을 문의할 수 있습니다. 대관 가능 시간은 16:30~18:00이며 18:00 이후에는 일반 고객과 함께 이용하는 방식입니다. 날짜와 좌석 배치는 사전 협의가 필요합니다.</p></div>
+<div class="faq"><h3>Q. 프라이빗룸에는 어떤 시설이 있나요?</h3><p>룸마다 삼성 에어드레서, 개별 술냉장고, 개별 냉난방 시설을 갖추고 있습니다.</p></div>
+<div class="faq"><h3>Q. 거래처 접대나 법인 회식에 적합한가요?</h3><p>독립된 룸과 직원 구이 서비스를 이용할 수 있습니다. 법인카드 결제 및 증빙 관련 요청은 예약 시 문의해 주세요.</p></div>
+<div class="faq"><h3>Q. 양대창을 못 먹는 가족과 아이도 식사할 수 있나요?</h3><p>특제 LA갈비와 투뿔 한우 차돌박이, 국밥 등 내장구이 외 메뉴도 준비되어 있습니다.</p></div>
+<div class="faq"><h3>Q. 양대창을 처음 먹는다면 무엇을 주문하면 좋나요?</h3><p>특양, 대창, 염통을 함께 즐기는 시그니처 청계숲 SET를 추천합니다. 중차대한 SET는 양대창과 차돌박이를 함께 즐기는 구성입니다. 현재 가격은 메뉴판에서 확인할 수 있습니다.</p></div>
+<div class="faq"><h3>Q. 와인이나 위스키 콜키지가 가능한가요?</h3><p>와인은 병당 15,000원, 양주는 병당 20,000원입니다.</p></div>
+<div class="faq"><h3>Q. 1인당 5만원 또는 7만원 예산으로 회식할 수 있나요?</h3><p>인원수에 맞춰 세트와 단품, 식사 메뉴를 조합할 수 있습니다. 주류와 추가 주문에 따라 금액이 달라지므로 예약 시 총예산을 알려주세요.</p></div>
+<div class="faq"><h3>Q. 점심에 어떤 메뉴를 주문할 수 있나요?</h3><p>투뿔 한우국밥, 보양 양곰탕, 한우곱창전골 1인 등 식사 메뉴를 운영합니다. 투뿔한우수육 추가 옵션은 메뉴판을 참고해 주세요.</p></div>
+<div class="faq"><h3>Q. 영업시간과 브레이크타임은 어떻게 되나요?</h3><p>평일 11:00~22:20, 브레이크타임 15:30~16:30입니다. 주말 11:30~22:00이며 브레이크타임은 없습니다.</p></div>
+<div class="faq"><h3>Q. 강남역에서 어떻게 찾아가나요?</h3><p>강남역 4번 출구에서 강남대로를 따라 우성아파트 사거리 방향으로 이동하면 역삼디오슈페리움 1층에 있습니다. 정확한 경로는 네이버 지도에서 확인하세요.</p></div>
+<div class="faq"><h3>Q. 모임 기념사진을 찍을 수 있나요?</h3><p>매장에서 무료 네컷 포토부스를 이용할 수 있습니다.</p></div>
+<div class="faq"><h3>Q. 예약은 어떻게 하나요?</h3><p>네이버 예약 또는 전화 0507-1370-9279로 문의해 주세요. 룸 및 대관은 인원과 날짜에 따라 가능 여부가 달라집니다.</p></div>
+</div>
     </section>
 
 
@@ -700,7 +786,8 @@
          10. 위치 및 예약
          ======================================== -->
 
-    <section id="location">
+    <section id="guest-review"><div class="container"><div class="eyebrow">CUSTOMER EXPERIENCE</div><h2 class="section-title">고객이 남긴 식사 경험</h2><div class="evidence"><p>“국물이 깊고 진하며 부드러운 고기도 푸짐하게 들어 있었어요.”</p><p>2026년 12월 4일 · 네이버 영수증 리뷰 중 일부</p><a href="https://m.place.naver.com/my/review/6b122ffde9aa7cf3f9bbabe0" target="_blank" rel="noopener noreferrer">리뷰 원문 보기</a></div><p><a href="/press/">청계숲 언론 보도 모아보기</a></p></div></section>
+<section id="location">
       <div class="container">
 
         <div class="eyebrow">LOCATION</div>
@@ -721,6 +808,7 @@
         </p>
 
         <div class="buttons">
+<a class="button" href="https://m.place.naver.com/restaurant/1880659013/booking" target="_blank" rel="noopener noreferrer">네이버 예약</a>
 
           <a
             class="button"
@@ -731,7 +819,7 @@
 
           <a
             class="button outline"
-            href="https://map.naver.com/p/search/청계숲양대창%20강남직영점"
+            href="https://map.naver.com/p/entry/place/1880659013"
             target="_blank"
             rel="noopener noreferrer"
           >
